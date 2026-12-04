@@ -237,7 +237,7 @@ sync_atom_log_files()
 update_modify_time_next_offset_call()
 {
   file="${LOG_SYNC_PATH}${log_file}"
-  tmp=$(mktemp "${file}.XXXXXX") || exit 1
+  tmp=$(mktemp "${file}.XXXXXX") || return 1
 
   if {
       printf '%s\n' "$1"
