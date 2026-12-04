@@ -261,7 +261,7 @@ log_file_update_modify_time()
     modify_time=`stat -c %Y $LOG_PATH$log_file`
     # set last modification time to the first line of the file
     if [ "$BOX_TYPE" = "SR213" ] && [ "$option" = "reboot" ]; then
-        update_modify_time_next_offset_call $modify_time
+        update_modify_time_next_offset_call "$modify_time"
     else
         sed -i "1s/.*/$modify_time/" $LOG_SYNC_PATH$log_file
     fi
@@ -280,7 +280,7 @@ log_file_update_offset()
     next_offset=`wc -l $LOG_SYNC_PATH$log_file | cut -d " " -f1`
     # set next offset to the first line of the file
     if [ "$BOX_TYPE" = "SR213" ] && [ "$option" = "reboot" ]; then
-        update_modify_time_next_offset_call $next_offset
+        update_modify_time_next_offset_call "$next_offset"
     else
         sed -i "1s/.*/$next_offset/" "$LOG_SYNC_PATH$log_file"
     fi
